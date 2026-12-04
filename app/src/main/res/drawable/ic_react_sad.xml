@@ -1,0 +1,43 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Blue Face Base with Radial Gradient -->
+    <path
+        android:pathData="M12,2C6.48,2 2,6.48 2,12s4.48,10 10,10 10,-4.48 10,-10S17.52,2 12,2z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="radial"
+                android:centerX="9"
+                android:centerY="7"
+                android:gradientRadius="13"
+                android:startColor="#60A5FA"
+                android:endColor="#1E40AF" />
+        </aapt:attr>
+    </path>
+    <!-- Sad Downward Eyebrows / Eyes -->
+    <path
+        android:pathData="M6.5,8.5c1,-0.5 2.5,-0.5 3.5,0M14,8.5c1,-0.5 2.5,-0.5 3.5,0"
+        android:strokeColor="#1E293B"
+        android:strokeWidth="1.5"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M8.5,10.5m-1.2,0a1.2,1.2 0,1 1,2.4 0a1.2,1.2 0,1 1,-2.4 0M15.5,10.5m-1.2,0a1.2,1.2 0,1 1,2.4 0a1.2,1.2 0,1 1,-2.4 0"
+        android:fillColor="#1E293B" />
+    <!-- Frowning Mouth -->
+    <path
+        android:pathData="M15.4,17.2c-0.28,-1.72 -1.78,-3 -3.4,-3s-3.12,1.28 -3.4,3"
+        android:strokeColor="#1E293B"
+        android:strokeWidth="2"
+        android:strokeLineCap="round" />
+    <!-- Blue Tear Drop -->
+    <path
+        android:pathData="M6.5,12.5c-0.8,1 -0.8,2.2 0,3s1.8,0.2 2,-0.8c0.2,-1 -1.2,-2.2 -2,-2.2z"
+        android:fillColor="#38BDF8" />
+    <!-- Top Gloss -->
+    <path
+        android:pathData="M12,3c4.5,0 8.2,3.3 8.9,7.6 -1.2,-3.2 -4.7,-5.6 -8.9,-5.6 -4.2,0 -7.7,2.4 -8.9,5.6 0.7,-4.3 4.4,-7.6 8.9,-7.6z"
+        android:fillColor="#50FFFFFF" />
+</vector>

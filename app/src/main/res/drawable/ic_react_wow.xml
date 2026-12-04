@@ -1,0 +1,35 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Golden Face Base with Radial Gradient -->
+    <path
+        android:pathData="M12,2C6.48,2 2,6.48 2,12s4.48,10 10,10 10,-4.48 10,-10S17.52,2 12,2z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="radial"
+                android:centerX="9"
+                android:centerY="7"
+                android:gradientRadius="13"
+                android:startColor="#FDE047"
+                android:endColor="#D97706" />
+        </aapt:attr>
+    </path>
+    <!-- Open Wide Eyes -->
+    <path
+        android:pathData="M8.5,9.5m-2,0a2,2 0,1 1,4 0a2,2 0,1 1,-4 0M15.5,9.5m-2,0a2,2 0,1 1,4 0a2,2 0,1 1,-4 0"
+        android:fillColor="#451A03" />
+    <path
+        android:pathData="M8.5,8.8m-0.8,0a0.8,0.8 0,1 1,1.6 0a0.8,0.8 0,1 1,-1.6 0M15.5,8.8m-0.8,0a0.8,0.8 0,1 1,1.6 0a0.8,0.8 0,1 1,-1.6 0"
+        android:fillColor="#FFFFFF" />
+    <!-- Open O Mouth -->
+    <path
+        android:pathData="M12,16m-2.5,0a2.5,3.2 0,1 1,5 0a2.5,3.2 0,1 1,-5 0"
+        android:fillColor="#451A03" />
+    <!-- Top Gloss -->
+    <path
+        android:pathData="M12,3c4.5,0 8.2,3.3 8.9,7.6 -1.2,-3.2 -4.7,-5.6 -8.9,-5.6 -4.2,0 -7.7,2.4 -8.9,5.6 0.7,-4.3 4.4,-7.6 8.9,-7.6z"
+        android:fillColor="#50FFFFFF" />
+</vector>

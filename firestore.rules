@@ -1,0 +1,88 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper functions
+    function isAuthenticated() {
+      return request.auth != null && request.auth.uid != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isAuthenticated() &&
+        (request.auth.token.admin == true ||
+         request.auth.token.email == "anantgalleryogr@gmail.com");
+    }
+
+    // User profiles collection
+    match /users/{userId} {
+      allow read: if isAuthenticated();
+      allow create: if isOwner(userId);
+      allow update: if isOwner(userId) ||
+        (isAuthenticated() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['chatLikesCount', 'isOnline', 'lastSeen', 'lastSeenMillis']));
+      allow delete: if isAdmin();
+    }
+
+    // Chat requests collection
+    match /chat_requests/{roomId} {
+      allow read: if isAuthenticated() &&
+        (resource == null ||
+         resource.data.fromUid == request.auth.uid ||
+         resource.data.toUid == request.auth.uid ||
+         request.auth.uid in resource.data.participants ||
+         isAdmin());
+
+      allow create: if isAuthenticated() &&
+        request.resource.data.fromUid == request.auth.uid &&
+        request.resource.data.toUid != request.auth.uid &&
+        request.auth.uid in request.resource.data.participants &&
+        request.resource.data.status == "pending";
+
+      allow update: if isAuthenticated() &&
+        ((resource.data.toUid == request.auth.uid && request.resource.data.status in ["accepted", "declined", "blocked"]) ||
+         (resource.data.fromUid == request.auth.uid && request.resource.data.status == "pending") ||
+         isAdmin());
+
+      allow delete: if isAuthenticated() &&
+        (resource.data.fromUid == request.auth.uid ||
+         resource.data.toUid == request.auth.uid ||
+         isAdmin());
+    }
+
+    // Chat profile likes collection (1 User = 1 Like)
+    match /chat_profile_likes/{likeDocId} {
+      allow read: if isAuthenticated();
+      allow create: if isAuthenticated() &&
+        request.resource.data.likerUid == request.auth.uid &&
+        request.resource.data.targetUid != request.auth.uid;
+      allow delete: if isAuthenticated() &&
+        (resource.data.likerUid == request.auth.uid || isAdmin());
+    }
+
+    // Secure Chat rooms
+    match /secure_chats/{roomId} {
+      allow read: if isAuthenticated() &&
+        (resource == null || request.auth.uid in resource.data.participants || isAdmin());
+      allow create, update: if isAuthenticated() &&
+        (request.auth.uid in request.resource.data.participants || isAdmin());
+      allow delete: if isAuthenticated() &&
+        (request.auth.uid in resource.data.participants || isAdmin());
+
+      // Chat Messages inside secure chat room
+      match /messages/{messageId} {
+        allow read: if isAuthenticated() &&
+          (request.auth.uid in get(/databases/$(database)/documents/secure_chats/$(roomId)).data.participants || isAdmin());
+
+        allow create: if isAuthenticated() &&
+          (request.auth.uid in get(/databases/$(database)/documents/secure_chats/$(roomId)).data.participants) &&
+          (get(/databases/$(database)/documents/chat_requests/$(roomId)).data.status == "accepted" || isAdmin());
+
+        allow update, delete: if isAuthenticated() &&
+          (request.auth.uid in get(/databases/$(database)/documents/secure_chats/$(roomId)).data.participants || isAdmin());
+      }
+    }
+  }
+}

@@ -1,0 +1,28 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Main Crown Body with Rich Gold Gradient -->
+    <path
+        android:pathData="M5,16L3,5l5.5,5L12,4l3.5,6L21,5l-2,11H5zm14,3c0,0.55 -0.45,1 -1,1H6c-0.55,0 -1,-0.45 -1,-1v-1h14v1z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="radial"
+                android:centerX="12"
+                android:centerY="10"
+                android:gradientRadius="13"
+                android:startColor="#FDE047"
+                android:endColor="#854D0E" />
+        </aapt:attr>
+    </path>
+    <!-- Red Ruby Jewels at Tips -->
+    <path
+        android:pathData="M3,5m-1.2,0a1.2,1.2 0,1 1,2.4 0a1.2,1.2 0,1 1,-2.4 0M12,4m-1.4,0a1.4,1.4 0,1 1,2.8 0a1.4,1.4 0,1 1,-2.8 0M21,5m-1.2,0a1.2,1.2 0,1 1,2.4 0a1.2,1.2 0,1 1,-2.4 0"
+        android:fillColor="#EF4444" />
+    <!-- Specular Highlight -->
+    <path
+        android:pathData="M5,16L3,5l5.5,5L12,4v14H6c-0.55,0 -1,-0.45 -1,-1v-2z"
+        android:fillColor="#30FFFFFF" />
+</vector>

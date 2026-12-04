@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Semantic Dark Mode Theme Colors -->
+    <color name="text_primary">#F8FAFC</color>
+    <color name="text_secondary">#94A3B8</color>
+    <color name="text_muted">#64748B</color>
+
+    <color name="bg_canvas_background">#0B0E17</color>
+    <color name="bg_brand_logo_card">#1E293B</color>
+    <color name="stroke_brand_logo_card">#334155</color>
+
+    <color name="nav_icon_active">#A78BFA</color>
+    <color name="nav_icon_inactive">#94A3B8</color>
+    <color name="nav_active_indicator">#307C3AED</color>
+
+    <!-- Profile & Settings CardBoard Colors (AMOLED Dark) -->
+    <color name="profile_bg_surface">#0B0E17</color>
+    <color name="profile_card_bg">#141827</color>
+    <color name="profile_card_stroke">#262C44</color>
+    <color name="profile_text_primary">#F8FAFC</color>
+    <color name="profile_text_secondary">#94A3B8</color>
+    <color name="profile_topbar_bg">#141827</color>
+    <color name="profile_danger_bg">#1A0C0E</color>
+    <color name="profile_danger_stroke">#7F1D1D</color>
+</resources>

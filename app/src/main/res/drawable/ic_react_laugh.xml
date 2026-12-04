@@ -1,0 +1,39 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Face Sphere Base with Golden Gradient -->
+    <path
+        android:pathData="M12,2C6.48,2 2,6.48 2,12s4.48,10 10,10 10,-4.48 10,-10S17.52,2 12,2z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="radial"
+                android:centerX="9"
+                android:centerY="7"
+                android:gradientRadius="13"
+                android:startColor="#FDE047"
+                android:endColor="#CA8A04" />
+        </aapt:attr>
+    </path>
+    <!-- Squeezing Laughing Eyes -->
+    <path
+        android:pathData="M6.5,9.5l3,2 -3,2M17.5,9.5l-3,2 3,2"
+        android:strokeColor="#713F12"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <!-- Open Laughing Mouth -->
+    <path
+        android:pathData="M7,14c0,2.76 2.24,5 5,5s5,-2.24 5,-5H7z"
+        android:fillColor="#451A03" />
+    <!-- Pink Tongue -->
+    <path
+        android:pathData="M9.5,16.5c0.8,1.2 2.7,1.2 3.5,0 0.5,-0.2 1,-0.5 1.5,-0.5H9.5z"
+        android:fillColor="#F43F5E" />
+    <!-- Top Gloss -->
+    <path
+        android:pathData="M12,3c4.5,0 8.2,3.3 8.9,7.6 -1.2,-3.2 -4.7,-5.6 -8.9,-5.6 -4.2,0 -7.7,2.4 -8.9,5.6 0.7,-4.3 4.4,-7.6 8.9,-7.6z"
+        android:fillColor="#60FFFFFF" />
+</vector>

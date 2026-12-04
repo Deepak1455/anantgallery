@@ -1,0 +1,71 @@
+<resources>
+    <string name="app_name">Anant Gallery</string>
+    <string name="photo_info_format">%1$d / %2$d</string>
+    <string name="photo_info_with_album_format">%1$d / %2$d • %3$s</string>
+    <string name="add_to_album">Add to Album</string>
+    <string name="remove_from_album">Remove from Album</string>
+    <string name="remove_from_album_sub">Remove from \'%1$s\'</string>
+    <string name="detach_photo_from_current_album">Detach photo from current album</string>
+    <string name="uploading_to_cloud">Uploading to Anant Cloud</string>
+    <string name="backup_complete">Backup Complete</string>
+    <string name="free_up_space">Free Up Space</string>
+    <string name="storage_cleaner">AI Storage Cleaner</string>
+    <string name="upload_quality">Upload Quality</string>
+    <string name="continue_to_pay">Continue to Pay ₹%1$d</string>
+    <string name="upload_complete">Upload Complete</string>
+    <string name="all_photos_backed_up">All Photos Backed Up</string>
+
+    <!-- Secure Chat Strings -->
+    <string name="back">Back</string>
+    <string name="header_title_secure_chat">Anant Secure Chat</string>
+    <string name="header_subtitle_secure_chat">Screenshot-Blocked • View-Limit Protected</string>
+    <string name="cd_secure_chat_system">Secure Chat System</string>
+    <string name="start_new_secure_chat">Start New Secure Chat</string>
+    <string name="hint_search_name_gmail">Search by Name or Gmail&#8230;</string>
+    <string name="cd_clear_search">Clear Search</string>
+    <string name="start_chat">Start Chat</string>
+    <string name="matching_contacts">Matching Contacts</string>
+    <string name="tab_chats">Chats</string>
+    <string name="tab_requests">Requests</string>
+    <string name="default_zero">0</string>
+    <string name="sub_tab_received">Received (0)</string>
+    <string name="sub_tab_sent">My Requests (0)</string>
+    <string name="empty_conversations_prompt">No active conversations yet.\nEnter a name or email above to search users!</string>
+    <string name="empty_requests_prompt">No pending chat requests.</string>
+    <string name="cd_back_to_conversations">Back to Conversations</string>
+    <string name="cd_active_participant_dp">Active Participant DP</string>
+    <string name="cd_protected">Protected</string>
+    <string name="cd_profile_like">Profile Like</string>
+    <string name="cd_mute_notifications">Mute Notifications</string>
+    <string name="cd_delete_chat_options">Delete Chat Options</string>
+    <string name="cd_scroll_to_bottom">Scroll to Bottom</string>
+    <string name="cd_typing">Typing</string>
+    <string name="typing_dots">Typing&#8230;</string>
+    <string name="cd_cancel_reply">Cancel Reply</string>
+    <string name="cd_attached_photo">Attached Photo</string>
+    <string name="attached_photo_title">Photo Attached for Secure Share</string>
+    <string name="attached_photo_limit_default">View Limit: 2 Views</string>
+    <string name="cd_remove_attachment">Remove Attachment</string>
+    <string name="cd_chat_request_lock">Chat Request Lock</string>
+    <string name="lock_banner_waiting_message">Waiting for user to accept your chat request</string>
+    <string name="accept">Accept</string>
+    <string name="decline">Decline</string>
+    <string name="cancel_request">Cancel Request</string>
+    <string name="photo_view_limit_label">Photo View Limit:</string>
+    <string name="view_limit_1">1 View</string>
+    <string name="view_limit_2">2 Views</string>
+    <string name="view_limit_5">5 Views</string>
+    <string name="cd_attach_photo">Attach Photo</string>
+    <string name="cd_snap_camera_photo">Snap Camera Photo</string>
+    <string name="hint_type_secure_message">Type a secure message&#8230;</string>
+    <string name="cd_send_message">Send Message</string>
+
+    <!-- Smart Lens & Vault Strings -->
+    <string name="move_photos_to_vault_sub">Move photos directly to Private Vault</string>
+    <string name="smart_lens_text_stats">%1$d lines • %2$d words</string>
+    <string name="pause">Pause</string>
+    <string name="play">Play</string>
+    <string name="tts_stop">Stop</string>
+    <string name="tts_listen">Listen</string>
+    <string name="tts_loading">Loading…</string>
+</resources>

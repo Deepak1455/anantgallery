@@ -1,0 +1,471 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/layoutMessageContainer"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingHorizontal="12dp"
+    android:paddingVertical="3dp">
+
+    <!-- Centered Date Separator Pill (e.g. "Today", "Yesterday", "24 May 2024") -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/cardDateSeparator"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="10dp"
+        android:visibility="gone"
+        app:cardBackgroundColor="#182032"
+        app:cardCornerRadius="12dp"
+        app:cardElevation="2dp"
+        app:strokeColor="#2E3A59"
+        app:strokeWidth="1dp">
+
+        <TextView
+            android:id="@+id/tvDateSeparatorText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="sans-serif-bold"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="4dp"
+            android:text="Today"
+            android:textColor="#94A3B8"
+            android:textSize="11.5sp"
+            android:textStyle="bold" />
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- 1. Main Message Container with Heart Burst Overlay -->
+    <FrameLayout
+        android:id="@+id/layoutMessageBubbleFrame"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content">
+
+        <!-- Main Message Card (Bubble on Top) -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardMessageBubble"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="1dp"
+            app:strokeWidth="0dp">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="12dp">
+
+                <!-- Quoted Reply Block (if replyToMessageId present) -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/cardQuotedReply"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:minWidth="150dp"
+                    android:layout_marginBottom="6dp"
+                    app:cardBackgroundColor="#131E2B"
+                    app:cardCornerRadius="10dp"
+                    app:cardElevation="0dp"
+                    app:strokeColor="#27394D"
+                    app:strokeWidth="1dp"
+                    android:visibility="gone">
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <View
+                            android:id="@+id/vQuotedAccentBar"
+                            android:layout_width="3.5dp"
+                            android:layout_height="match_parent"
+                            android:background="#10B981" />
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:paddingHorizontal="10dp"
+                            android:paddingVertical="6dp">
+
+                            <TextView
+                                android:id="@+id/tvQuotedSenderName"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:maxWidth="210dp"
+                                android:ellipsize="end"
+                                android:maxLines="1"
+                                android:textColor="#10B981"
+                                android:textSize="12sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/tvQuotedSnippet"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:maxWidth="210dp"
+                                android:layout_marginTop="2dp"
+                                android:ellipsize="end"
+                                android:maxLines="2"
+                                android:textColor="#94A3B8"
+                                android:textSize="11sp" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+
+
+                <!-- Text Content (if present) -->
+                <TextView
+                    android:id="@+id/tvMessageText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="#FFFFFF"
+                    android:textSize="14sp"
+                    android:visibility="gone" />
+
+                <!-- Protected Photo Vault Card (if photoUrl present) -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/cardVaultPhoto"
+                    android:layout_width="260dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    app:cardBackgroundColor="#0F172A"
+                    app:cardCornerRadius="14dp"
+                    app:cardElevation="2dp"
+                    app:strokeColor="#334155"
+                    app:strokeWidth="1dp"
+                    android:visibility="gone">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="12dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <!-- Sender 52dp Thumbnail Preview Card -->
+                            <com.google.android.material.card.MaterialCardView
+                                android:id="@+id/cardSenderThumbnail"
+                                android:layout_width="52dp"
+                                android:layout_height="52dp"
+                                android:visibility="gone"
+                                app:cardCornerRadius="10dp"
+                                app:cardElevation="0dp"
+                                app:strokeColor="#334155"
+                                app:strokeWidth="1dp">
+
+                                <ImageView
+                                    android:id="@+id/ivSenderPhotoThumbnail"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="match_parent"
+                                    android:contentDescription="Sent Photo Thumbnail"
+                                    android:scaleType="centerCrop" />
+                            </com.google.android.material.card.MaterialCardView>
+
+                            <!-- Lock Icon for Receiver -->
+                            <ImageView
+                                android:id="@+id/ivVaultStatusIcon"
+                                android:layout_width="32dp"
+                                android:layout_height="32dp"
+                                android:contentDescription="Protected Vault Photo"
+                                android:src="@drawable/ic_vault_lock" />
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="10dp"
+                                android:layout_weight="1"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:id="@+id/tvVaultTitle"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:textColor="#F8FAFC"
+                                    android:textSize="13sp"
+                                    android:textStyle="bold" />
+
+                                <TextView
+                                    android:id="@+id/tvVaultSubtitle"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="2dp"
+                                    android:textColor="#94A3B8"
+                                    android:textSize="11sp" />
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <!-- Receiver Tap-to-View Action Button -->
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnViewPhoto"
+                            android:layout_width="match_parent"
+                            android:layout_height="38dp"
+                            android:layout_marginTop="10dp"
+                            android:backgroundTint="#00C853"
+                            android:insetTop="0dp"
+                            android:insetBottom="0dp"
+                            android:text="Tap to View Photo"
+                            android:textAllCaps="false"
+                            android:textColor="#FFFFFF"
+                            android:textSize="12sp"
+                            android:textStyle="bold"
+                            app:cornerRadius="10dp"
+                            app:icon="@drawable/ic_eye"
+                            app:iconGravity="textStart"
+                            app:iconSize="16dp"
+                            app:iconTint="#FFFFFF"
+                            android:visibility="gone" />
+
+                        <!-- Sender Preview Photo Action Button -->
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnPreviewPhoto"
+                            android:layout_width="match_parent"
+                            android:layout_height="36dp"
+                            android:layout_marginTop="8dp"
+                            android:backgroundTint="#4F46E5"
+                            android:insetTop="0dp"
+                            android:insetBottom="0dp"
+                            android:text="Preview Photo"
+                            android:textAllCaps="false"
+                            android:textColor="#FFFFFF"
+                            android:textSize="12sp"
+                            app:cornerRadius="10dp"
+                            app:icon="@drawable/ic_eye"
+                            app:iconGravity="textStart"
+                            app:iconSize="16dp"
+                            app:iconTint="#FFFFFF"
+                            android:visibility="gone" />
+
+                        <!-- Sender Revoke Access Action Button -->
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnRevokeAccess"
+                            android:layout_width="match_parent"
+                            android:layout_height="36dp"
+                            android:layout_marginTop="6dp"
+                            android:backgroundTint="#DC2626"
+                            android:insetTop="0dp"
+                            android:insetBottom="0dp"
+                            android:text="Revoke Access"
+                            android:textAllCaps="false"
+                            android:textColor="#FFFFFF"
+                            android:textSize="12sp"
+                            app:cornerRadius="10dp"
+                            app:icon="@drawable/ic_revoke"
+                            app:iconGravity="textStart"
+                            app:iconSize="16dp"
+                            app:iconTint="#FFFFFF"
+                            android:visibility="gone" />
+
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Double-Tap Heart Burst Animation Overlay -->
+        <ImageView
+            android:id="@+id/ivDoubleTapHeartBurst"
+            android:layout_width="56dp"
+            android:layout_height="56dp"
+            android:layout_gravity="center"
+            android:contentDescription="Double Tap Heart Burst"
+            android:src="@drawable/ic_react_heart"
+            android:visibility="gone" />
+
+    </FrameLayout>
+
+    <!-- Reaction Pill Badge (CardBoard Pill anchored below bubble) -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/cardReactionPill"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="-6dp"
+        android:layout_marginHorizontal="6dp"
+        app:cardBackgroundColor="#111B27"
+        app:cardCornerRadius="12dp"
+        app:cardElevation="3dp"
+        app:strokeColor="#223244"
+        app:strokeWidth="1dp"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="6dp"
+            android:paddingVertical="3dp">
+
+            <!-- Container for Overlapping Mini Circular DPs (Up to 3) -->
+            <LinearLayout
+                android:id="@+id/layoutReactionAvatars"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:visibility="gone">
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/cardReactAvatar1"
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    app:cardCornerRadius="9dp"
+                    app:cardElevation="0dp"
+                    app:cardBackgroundColor="#3B82F6"
+                    app:strokeColor="#111B27"
+                    app:strokeWidth="1.5dp"
+                    android:visibility="gone">
+
+                    <ImageView
+                        android:id="@+id/ivReactAvatar1"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:contentDescription="Reactor 1 Avatar"
+                        android:scaleType="centerCrop" />
+
+                    <TextView
+                        android:id="@+id/tvReactInitial1"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:textColor="#FFFFFF"
+                        android:textSize="9sp"
+                        android:textStyle="bold"
+                        android:visibility="gone" />
+                </com.google.android.material.card.MaterialCardView>
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/cardReactAvatar2"
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:layout_marginStart="-5dp"
+                    app:cardCornerRadius="9dp"
+                    app:cardElevation="0dp"
+                    app:cardBackgroundColor="#10B981"
+                    app:strokeColor="#111B27"
+                    app:strokeWidth="1.5dp"
+                    android:visibility="gone">
+
+                    <ImageView
+                        android:id="@+id/ivReactAvatar2"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:contentDescription="Reactor 2 Avatar"
+                        android:scaleType="centerCrop" />
+
+                    <TextView
+                        android:id="@+id/tvReactInitial2"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:textColor="#FFFFFF"
+                        android:textSize="9sp"
+                        android:textStyle="bold"
+                        android:visibility="gone" />
+                </com.google.android.material.card.MaterialCardView>
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/cardReactAvatar3"
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:layout_marginStart="-5dp"
+                    app:cardCornerRadius="9dp"
+                    app:cardElevation="0dp"
+                    app:cardBackgroundColor="#8B5CF6"
+                    app:strokeColor="#111B27"
+                    app:strokeWidth="1.5dp"
+                    android:visibility="gone">
+
+                    <ImageView
+                        android:id="@+id/ivReactAvatar3"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:contentDescription="Reactor 3 Avatar"
+                        android:scaleType="centerCrop" />
+
+                    <TextView
+                        android:id="@+id/tvReactInitial3"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:textColor="#FFFFFF"
+                        android:textSize="9sp"
+                        android:textStyle="bold"
+                        android:visibility="gone" />
+                </com.google.android.material.card.MaterialCardView>
+            </LinearLayout>
+
+            <ImageView
+                android:id="@+id/ivReactionIcon1"
+                android:layout_width="14dp"
+                android:layout_height="14dp"
+                android:layout_marginStart="3dp"
+                android:contentDescription="Reaction 1"
+                android:visibility="gone" />
+
+            <ImageView
+                android:id="@+id/ivReactionIcon2"
+                android:layout_width="14dp"
+                android:layout_height="14dp"
+                android:layout_marginStart="2dp"
+                android:contentDescription="Reaction 2"
+                android:visibility="gone" />
+
+            <ImageView
+                android:id="@+id/ivReactionIcon3"
+                android:layout_width="14dp"
+                android:layout_height="14dp"
+                android:layout_marginStart="2dp"
+                android:contentDescription="Reaction 3"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/tvReactionCount"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:textColor="#F8FAFC"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:visibility="gone" />
+
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- 2. Timestamp & Seen Receipt Footer (Positioned BELOW Message Bubble) -->
+    <LinearLayout
+        android:id="@+id/layoutMetaRow"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="3dp"
+        android:layout_marginHorizontal="4dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/tvMessageMeta"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="#94A3B8"
+            android:textSize="11sp" />
+
+        <TextView
+            android:id="@+id/tvSeenReceipt"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="4dp"
+            android:text="✓ Sent"
+            android:textColor="#94A3B8"
+            android:textSize="11sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
+    </LinearLayout>
+
+</LinearLayout>

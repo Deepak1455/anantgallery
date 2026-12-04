@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Diya Flame -->
+    <path
+        android:fillColor="#FFD700"
+        android:pathData="M12,2 C10.5,5 9,7.5 9,10 C9,12 10.3,13.5 12,13.5 C13.7,13.5 15,12 15,10 C15,7.5 13.5,5 12,2 Z" />
+    <!-- Diya Lamp Base -->
+    <path
+        android:fillColor="#D4AF37"
+        android:pathData="M4,13 C4,13 5,19 12,19 C19,19 20,13 20,13 C20,13 16,15 12,15 C8,15 4,13 4,13 Z" />
+</vector>

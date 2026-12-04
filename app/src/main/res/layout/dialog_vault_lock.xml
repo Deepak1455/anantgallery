@@ -1,0 +1,315 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/cardVaultLockRoot"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    app:cardBackgroundColor="@color/profile_card_bg"
+    app:cardCornerRadius="28dp"
+    app:cardElevation="8dp"
+    app:strokeColor="@color/profile_card_stroke"
+    app:strokeWidth="1dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <!-- Top Header & Close Button Row -->
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <ImageButton
+                android:id="@+id/btnVaultLockClose"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:layout_alignParentStart="true"
+                android:layout_centerVertical="true"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Close"
+                android:src="@drawable/ic_close"
+                app:tint="@color/profile_text_secondary" />
+
+            <TextView
+                android:id="@+id/txtVaultBadgeTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerInParent="true"
+                android:fontFamily="sans-serif-medium"
+                android:text="Private Vault Protection"
+                android:textColor="@color/profile_text_secondary"
+                android:textSize="12sp" />
+        </RelativeLayout>
+
+        <!-- Lock Badge Icon -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardLockBadge"
+            android:layout_width="60dp"
+            android:layout_height="60dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="10dp"
+            app:cardBackgroundColor="#2010B981"
+            app:cardCornerRadius="30dp"
+            app:cardElevation="0dp"
+            app:strokeWidth="0dp">
+
+            <ImageView
+                android:id="@+id/imgVaultLockIcon"
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:layout_gravity="center"
+                android:contentDescription="Vault Lock"
+                android:src="@drawable/ic_vault"
+                app:tint="#10B981" />
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Optional Micro Step Pill (e.g. Step 1 of 3) -->
+        <TextView
+            android:id="@+id/txtStepPill"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="6dp"
+            android:background="@drawable/bg_pill_badge"
+            android:fontFamily="sans-serif-bold"
+            android:paddingHorizontal="10dp"
+            android:paddingVertical="3dp"
+            android:text="Step 1 of 3"
+            android:textColor="#6366F1"
+            android:textSize="11sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/txtVaultTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="sans-serif-bold"
+            android:text="Unlock Private Vault"
+            android:textColor="@color/profile_text_primary"
+            android:textSize="19sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/txtVaultSubtitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="16dp"
+            android:fontFamily="sans-serif"
+            android:text="Enter your 4-digit Vault PIN"
+            android:textColor="@color/profile_text_secondary"
+            android:textSize="13sp" />
+
+        <!-- 4 Circular Indicator Dots -->
+        <LinearLayout
+            android:id="@+id/layoutDotsContainer"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="20dp"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <View
+                android:id="@+id/dot1"
+                android:layout_width="14dp"
+                android:layout_height="14dp"
+                android:layout_margin="6dp"
+                android:background="@drawable/bg_circle_check"
+                android:backgroundTint="@color/profile_card_stroke" />
+
+            <View
+                android:id="@+id/dot2"
+                android:layout_width="14dp"
+                android:layout_height="14dp"
+                android:layout_margin="6dp"
+                android:background="@drawable/bg_circle_check"
+                android:backgroundTint="@color/profile_card_stroke" />
+
+            <View
+                android:id="@+id/dot3"
+                android:layout_width="14dp"
+                android:layout_height="14dp"
+                android:layout_margin="6dp"
+                android:background="@drawable/bg_circle_check"
+                android:backgroundTint="@color/profile_card_stroke" />
+
+            <View
+                android:id="@+id/dot4"
+                android:layout_width="14dp"
+                android:layout_height="14dp"
+                android:layout_margin="6dp"
+                android:background="@drawable/bg_circle_check"
+                android:backgroundTint="@color/profile_card_stroke" />
+        </LinearLayout>
+
+        <!-- Soft Tinted Circular Keypad Grid -->
+        <GridLayout
+            android:id="@+id/gridKeypad"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:columnCount="3"
+            android:rowCount="4">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnKey1"
+                style="@style/Widget.Material3.Button.TonalButton"
+                android:layout_width="62dp"
+                android:layout_height="62dp"
+                android:layout_margin="6dp"
+                android:fontFamily="sans-serif-bold"
+                android:text="1"
+                android:textColor="@color/profile_text_primary"
+                android:textSize="20sp"
+                app:cornerRadius="31dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnKey2"
+                style="@style/Widget.Material3.Button.TonalButton"
+                android:layout_width="62dp"
+                android:layout_height="62dp"
+                android:layout_margin="6dp"
+                android:fontFamily="sans-serif-bold"
+                android:text="2"
+                android:textColor="@color/profile_text_primary"
+                android:textSize="20sp"
+                app:cornerRadius="31dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnKey3"
+                style="@style/Widget.Material3.Button.TonalButton"
+                android:layout_width="62dp"
+                android:layout_height="62dp"
+                android:layout_margin="6dp"
+                android:fontFamily="sans-serif-bold"
+                android:text="3"
+                android:textColor="@color/profile_text_primary"
+                android:textSize="20sp"
+                app:cornerRadius="31dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnKey4"
+                style="@style/Widget.Material3.Button.TonalButton"
+                android:layout_width="62dp"
+                android:layout_height="62dp"
+                android:layout_margin="6dp"
+                android:fontFamily="sans-serif-bold"
+                android:text="4"
+                android:textColor="@color/profile_text_primary"
+                android:textSize="20sp"
+                app:cornerRadius="31dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnKey5"
+                style="@style/Widget.Material3.Button.TonalButton"
+                android:layout_width="62dp"
+                android:layout_height="62dp"
+                android:layout_margin="6dp"
+                android:fontFamily="sans-serif-bold"
+                android:text="5"
+                android:textColor="@color/profile_text_primary"
+                android:textSize="20sp"
+                app:cornerRadius="31dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnKey6"
+                style="@style/Widget.Material3.Button.TonalButton"
+                android:layout_width="62dp"
+                android:layout_height="62dp"
+                android:layout_margin="6dp"
+                android:fontFamily="sans-serif-bold"
+                android:text="6"
+                android:textColor="@color/profile_text_primary"
+                android:textSize="20sp"
+                app:cornerRadius="31dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnKey7"
+                style="@style/Widget.Material3.Button.TonalButton"
+                android:layout_width="62dp"
+                android:layout_height="62dp"
+                android:layout_margin="6dp"
+                android:fontFamily="sans-serif-bold"
+                android:text="7"
+                android:textColor="@color/profile_text_primary"
+                android:textSize="20sp"
+                app:cornerRadius="31dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnKey8"
+                style="@style/Widget.Material3.Button.TonalButton"
+                android:layout_width="62dp"
+                android:layout_height="62dp"
+                android:layout_margin="6dp"
+                android:fontFamily="sans-serif-bold"
+                android:text="8"
+                android:textColor="@color/profile_text_primary"
+                android:textSize="20sp"
+                app:cornerRadius="31dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnKey9"
+                style="@style/Widget.Material3.Button.TonalButton"
+                android:layout_width="62dp"
+                android:layout_height="62dp"
+                android:layout_margin="6dp"
+                android:fontFamily="sans-serif-bold"
+                android:text="9"
+                android:textColor="@color/profile_text_primary"
+                android:textSize="20sp"
+                app:cornerRadius="31dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnBiometric"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="62dp"
+                android:layout_height="62dp"
+                android:layout_margin="6dp"
+                android:contentDescription="Use Fingerprint"
+                app:icon="@drawable/ic_fingerprint"
+                app:iconSize="28dp"
+                app:iconTint="#10B981" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnKey0"
+                style="@style/Widget.Material3.Button.TonalButton"
+                android:layout_width="62dp"
+                android:layout_height="62dp"
+                android:layout_margin="6dp"
+                android:fontFamily="sans-serif-bold"
+                android:text="0"
+                android:textColor="@color/profile_text_primary"
+                android:textSize="20sp"
+                app:cornerRadius="31dp" />
+
+            <!-- Clean Backspace SVG Key (Replaces duplicate X icon) -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnKeyDelete"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="62dp"
+                android:layout_height="62dp"
+                android:layout_margin="6dp"
+                android:contentDescription="Backspace"
+                app:icon="@drawable/ic_backspace"
+                app:iconSize="22dp"
+                app:iconTint="@color/profile_text_primary" />
+
+        </GridLayout>
+
+        <!-- Forgot PIN Button -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnForgotPin"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:fontFamily="sans-serif-bold"
+            android:text="Forgot PIN? Reset"
+            android:textColor="#6366F1"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

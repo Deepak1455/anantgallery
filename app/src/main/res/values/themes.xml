@@ -1,0 +1,26 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme (Light Mode). -->
+    <style name="Base.Theme.AnantGallery" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">#7C3AED</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorSurface">#F8FAFC</item>
+        <item name="colorOnSurface">#0F172A</item>
+        <item name="colorOnSurfaceVariant">#475569</item>
+        <item name="colorSurfaceContainerHigh">#FFFFFF</item>
+        <item name="colorOutlineVariant">#E2E8F0</item>
+    </style>
+
+    <style name="Theme.AnantGallery" parent="Base.Theme.AnantGallery" />
+
+    <!-- Bottom Navigation Styles -->
+    <style name="BottomNavActiveText">
+        <item name="android:textSize">11sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="BottomNavInactiveText">
+        <item name="android:textSize">11sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+</resources>

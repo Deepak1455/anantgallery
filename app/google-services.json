@@ -1,0 +1,129 @@
+{
+  "project_info": {
+    "project_number": "467289242886",
+    "project_id": "my-photo-d96e9",
+    "storage_bucket": "my-photo-d96e9.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:467289242886:android:8902ae1c4cc11599cdf287",
+        "android_client_info": {
+          "package_name": "Com.anantgallery.anantgallery"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "467289242886-jcoc6v3daskcvv3u9360drjqfjvt5cpo.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "Com.anantgallery.anantgallery",
+            "certificate_hash": "5c71964093bc304da78d4b5f16dd1bfd2504aa1b"
+          }
+        },
+        {
+          "client_id": "467289242886-2kgsj9e2pqju89d2oc9q80g6hm2q02d8.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA7zZZXzz9Mpp5bZohaP2SFG6DfGR4HpM8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "467289242886-2kgsj9e2pqju89d2oc9q80g6hm2q02d8.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:467289242886:android:71af6228921a445ccdf287",
+        "android_client_info": {
+          "package_name": "app.vercel.anant_gallery.twa"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "467289242886-kfj3idgjmdm2pramfqdv2gbu0qifbfde.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "app.vercel.anant_gallery.twa",
+            "certificate_hash": "5c71964093bc304da78d4b5f16dd1bfd2504aa1b"
+          }
+        },
+        {
+          "client_id": "467289242886-rcpmjefpd7ors40lmq27sf38a698obo8.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "app.vercel.anant_gallery.twa",
+            "certificate_hash": "dc3fc1db353a8a55a4fed93ee3fd6afa0cebabb9"
+          }
+        },
+        {
+          "client_id": "467289242886-2kgsj9e2pqju89d2oc9q80g6hm2q02d8.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA7zZZXzz9Mpp5bZohaP2SFG6DfGR4HpM8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "467289242886-2kgsj9e2pqju89d2oc9q80g6hm2q02d8.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:467289242886:android:f90f1635e7277547cdf287",
+        "android_client_info": {
+          "package_name": "com.anantgallery.anantgallery"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "467289242886-a6tf6q4c21ogg6k2q5uvn3quun3mbmj4.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.anantgallery.anantgallery",
+            "certificate_hash": "5c71964093bc304da78d4b5f16dd1bfd2504aa1b"
+          }
+        },
+        {
+          "client_id": "467289242886-2kgsj9e2pqju89d2oc9q80g6hm2q02d8.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA7zZZXzz9Mpp5bZohaP2SFG6DfGR4HpM8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "467289242886-2kgsj9e2pqju89d2oc9q80g6hm2q02d8.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
